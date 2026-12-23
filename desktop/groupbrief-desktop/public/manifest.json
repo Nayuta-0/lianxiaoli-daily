@@ -1,0 +1,17 @@
+{
+  "name": "连小理日报",
+  "short_name": "连小理日报",
+  "description": "本地群消息日报：通知、待办与日历",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071a2e",
+  "theme_color": "#0b2d5c",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

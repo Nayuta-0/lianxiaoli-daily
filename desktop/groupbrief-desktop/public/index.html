@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2d5c">
+<meta name="description" content="连小理日报：大连理工大学群消息智能整理">
+<title>连小理日报 · 大连理工大学</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="booting">
+<main id="onboardingView" class="onboarding">
+  <div class="onboarding-vignette" aria-hidden="true"></div>
+  <div class="onboarding-card">
+    <div class="onboarding-kicker">DALIAN UNIVERSITY OF TECHNOLOGY</div>
+    <h1>连小理日报</h1>
+    <p class="onboarding-sub">大连理工大学 · 群消息智能整理</p>
+    <div class="onboarding-status"><span id="statusMarkRoot" class="status-mark-host" aria-hidden="true"></span><span id="bootstrapStatus">正在检测 OneBot 网关…</span></div>
+    <button id="enterAppBtn" class="enter-app-btn" type="button" disabled aria-disabled="true"><span>等待 OneBot 网关连接</span><i aria-hidden="true">→</i></button>
+    <div class="onboarding-steps">
+      <div><b>01</b><span>检测并导入 OneBot 网关</span></div>
+      <div><b>02</b><span>登录 QQ 并连接 OneBot</span></div>
+      <div><b>03</b><span>一键生成待办、通知和总结</span></div>
+    </div>
+    <p class="onboarding-hint">支持 NapCat、SnowLuma 等 OneBot v11 网关。</p>
+    <div class="onboarding-actions">
+      <a id="napcatDownloadBtn" class="btn primary" href="https://napneko.github.io/guide/napcat" target="_blank" rel="noopener">打开 NapCat 官方下载页</a>
+      <button id="onboardingScanBtn" class="btn" type="button">重新检测</button>
+      <button id="onboardingSelectBtn" class="btn" type="button">选择网关目录</button>
+      <button id="onboardingStartBtn" class="btn primary" type="button">启动网关并登录</button>
+    </div>
+    <p class="onboarding-motto">海纳百川　自强不息　厚德笃学　知行合一</p>
+  </div>
+</main>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="./app-icon.svg" alt="连小理日报图标">
+    <div>
+      <h1>连小理日报</h1>
+      <p class="sub" id="selfInfo">大连理工大学 · 群消息智能整理</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="status" class="status"><i class="dot"></i><span>连接中</span></span>
+    <button id="startNapcatBtn" class="btn primary" hidden>启动网关并登录</button>
+    <button id="settingsBtn" class="btn">设置</button>
+    <button id="groupPickerBtn" class="btn">全部群聊</button>
+    <button id="summaryAll" class="btn primary">一键收集并总结</button>
+    <button id="summary1d" class="btn">近24小时</button>
+    <button id="summary3d" class="btn primary">近3天</button>
+    <button id="summary7d" class="btn">近7天</button>
+    <button id="refreshBtn" class="btn">刷新</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="todo">待办<span class="badge" id="badgeTodo">0</span></button>
+  <button class="tab" data-tab="notice">通知<span class="badge" id="badgeNotice">0</span></button>
+  <button class="tab" data-tab="cal">日历</button>
+</nav>
+
+<main class="layout">
+  <section class="col" id="col-notice">
+    <div class="card">
+      <div class="card-head">
+        <h2>通知</h2>
+        <button class="link" id="readAll">全部标记已读</button>
+      </div>
+      <div id="noticeList" class="list"></div>
+    </div>
+  </section>
+
+  <section class="col" id="col-cal">
+    <div class="card calendar-card">
+      <div class="card-head">
+        <h2>日历 · 待办回填</h2>
+        <div class="cal-nav">
+          <button class="mini" id="prevMonth">‹</button>
+          <span id="calTitle" class="cal-title"></span>
+          <button class="mini" id="nextMonth">›</button>
+          <button class="mini" id="todayBtn">今天</button>
+        </div>
+      </div>
+      <div class="weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div id="calGrid" class="cal-grid"></div>
+      <div id="dayPanel" class="day-panel"></div>
+    </div>
+  </section>
+
+  <section class="col" id="col-todo">
+    <div class="card">
+      <div class="card-head">
+        <h2>待办</h2>
+        <button class="link" id="toggleDone">显示已完成</button>
+      </div>
+      <form id="addForm" class="add-form">
+        <input id="addTitle" type="text" placeholder="新增待办，例如：周五前提交周报" required>
+        <input id="addDue" type="date" title="截止日期">
+        <button class="btn primary" type="submit">添加</button>
+      </form>
+      <div id="todoList" class="list"></div>
+    </div>
+  </section>
+</main>
+
+<div id="groupPicker" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h2>选择群聊</h2><button id="groupPickerClose" class="mini" type="button">×</button></div>
+    <p class="modal-hint">不勾选表示全部群聊；选择后待办和通知只显示所选群。</p>
+    <div id="groupPickerList" class="picker-list"></div>
+    <div class="modal-actions">
+      <button id="groupSelectAll" class="btn" type="button">全选</button>
+      <button id="groupClearAll" class="btn" type="button">清空</button>
+      <button id="groupApply" class="btn primary" type="button">应用筛选</button>
+    </div>
+  </div>
+</div>
+<div id="settingsPanel" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h2>OneBot 网关设置</h2><button id="settingsClose" class="mini" type="button">×</button></div>
+    <p class="modal-hint">填写 NapCat 或 SnowLuma 的安装目录，软件会自动读取 OneBot WebSocket 配置。</p>
+    <input id="napcatRootInput" class="group-search" type="text" placeholder="例如 D:\NapCat.Shell 或 D:\SnowLuma">
+    <p id="launcherDetected" class="modal-hint"></p>
+    <div class="modal-actions"><button id="settingsSave" class="btn primary" type="button">保存网关目录</button></div>
+  </div>
+</div>
+<div id="collectionFeedback" class="collection-feedback" hidden><div id="collectionLoaderRoot"></div></div>
+<div id="toast" class="toast"></div>
+<script src="./effects.js"></script>
+<script src="./calendar-data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

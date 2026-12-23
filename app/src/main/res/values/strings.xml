@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">群消息日报</string>
+    <string name="accessibility_service_label">QQ 群消息自动采集服务</string>
+    <string name="accessibility_service_description">用于自动打开 QQ 群聊，读取屏幕消息并向上翻页，生成本地日报。仅应采集已获得成员同意的群聊。</string>
+</resources>

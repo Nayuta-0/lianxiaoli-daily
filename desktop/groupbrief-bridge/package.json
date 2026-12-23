@@ -1,0 +1,15 @@
+{
+  "name": "groupbrief-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.22.2" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "smoke": "node scripts/smoke-napcat.js"
+  },
+  "dependencies": {
+    "ws": "8.22.0"
+  }
+}

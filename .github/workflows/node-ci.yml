@@ -1,0 +1,29 @@
+name: Node CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bridge tests
+        working-directory: desktop/groupbrief-bridge
+        run: |
+          npm ci
+          npm test
+      - name: Desktop tests
+        working-directory: desktop/groupbrief-desktop
+        run: npm test
+      - name: MCP tests
+        working-directory: desktop/workbuddy-mcp
+        run: npm test
